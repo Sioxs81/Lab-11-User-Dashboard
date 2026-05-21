@@ -1,0 +1,112 @@
+/* ──────────────────────────────────────────────────────
+   Variables CSS globales — se filtran al Shadow DOM
+   ────────────────────────────────────────────────────── */
+:root {
+  --primary-color:      #6c63ff;
+  --accent-color:       #ff6584;
+  --bg-color:           #0a0a14;
+  --text-color:         #ffffff;
+
+  /* user-card */
+  --card-bg:            #16213e;
+  --card-border:        #6c63ff;
+  --avatar-size:        68px;
+
+  /* weather-time */
+  --weather-bg:         #16213e;
+  --weather-accent:     #6c63ff;
+
+  /* warning-badge */
+  --badge-color:        #FFE000;
+  --badge-bg:           #111111;
+
+  /* user-dashboard */
+  --dashboard-bg:       #0d0d1a;
+  --dashboard-gap:      1.25rem;
+  --dashboard-padding:  2rem;
+  --dashboard-radius:   1.5rem;
+}
+
+/* ── Reset y base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background:     var(--bg-color);
+  color:          var(--text-color);
+  font-family:    'Outfit', 'Segoe UI', sans-serif;
+  min-height:     100vh;
+  display:        flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items:    center;
+  gap:            2rem;
+  padding:        2rem;
+
+  /* Fondo con textura sutil */
+  background-image: radial-gradient(
+    circle at 50% 0%,
+    color-mix(in srgb, var(--primary-color), transparent 88%) 0%,
+    transparent 60%
+  );
+}
+
+header {
+  text-align: center;
+}
+
+header h1 {
+  font-family:    'Orbitron', monospace;
+  font-size:      clamp(1.2rem, 4vw, 2rem);
+  font-weight:    900;
+  color:          var(--primary-color);
+  letter-spacing: 0.05em;
+}
+
+header p {
+  font-size:  0.85rem;
+  color:      color-mix(in srgb, white, transparent 55%);
+  margin-top: 0.4rem;
+}
+
+/* ── Sección de personalización (demo CSS parts) ─────── */
+.custom-demo {
+  display:     flex;
+  gap:         1rem;
+  flex-wrap:   wrap;
+  align-items: center;
+  font-size:   0.8rem;
+  color:       color-mix(in srgb, white, transparent 50%);
+}
+
+.custom-demo label {
+  display:     flex;
+  align-items: center;
+  gap:         0.4rem;
+}
+
+/* ── CSS Parts — estilo desde fuera del Shadow DOM ──── */
+user-card::part(avatar) {
+  box-shadow: 0 0 0 3px var(--primary-color), 0 0 12px var(--primary-color);
+}
+
+user-card::part(button) {
+  background:    linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  border-radius: 2rem;
+  font-family:   'Outfit', sans-serif;
+  font-weight:   700;
+}
+
+weather-time::part(temp) {
+  font-family: 'Orbitron', monospace;
+}
+
+warning-badge::part(text) {
+  font-family: 'Orbitron', monospace;
+  font-size:   0.75rem;
+}
+
+user-dashboard::part(header) {
+  font-family: 'Orbitron', monospace;
+  color:       var(--primary-color);
+  font-size:   0.65rem;
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 11 — User Dashboard · Web Components</title>
+
+  <!-- Carga los componentes como módulo ES -->
+  <script type="module" src="./main.js"></script>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos globales y CSS Parts -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>⚡ Lab 11 — User Dashboard</h1>
+    <p>Haz clic en <strong>Saludar</strong> para activar la advertencia</p>
+  </header>
+
+  <!-- ─────────────────────────────────────────────────────
+       Estructura principal del dashboard
+       user-dashboard escucha el evento de user-card
+       y activa pulsing en warning-badge
+       ───────────────────────────────────────────────────── -->
+  <user-dashboard title="Panel de usuario">
+
+    <user-card
+      slot="user-card"
+      name="Alonso"
+      role="Profesor"
+      avatar="Alons"
+    ></user-card>
+
+    <weather-time
+      slot="weather"
+      city="Liberia"
+    ></weather-time>
+
+    <warning-badge slot="badge">Sesión por expirar</warning-badge>
+
+  </user-dashboard>
+
+  <!-- ── Demo: personalización con slots ────────────────── -->
+  <details style="color: color-mix(in srgb, white, transparent 40%); font-size: 0.8rem; max-width: 400px; text-align: center;">
+    <summary style="cursor:pointer; color: var(--primary-color);">Ver ejemplo de personalización con slots</summary>
+    <pre style="text-align:left; margin-top:1rem; background:#111; padding:1rem; border-radius:0.5rem; overflow:auto;"><code>&lt;user-card name="Ana" role="Estudiante"&gt;
+  &lt;span slot="name"&gt;✨ Ana López&lt;/span&gt;
+  &lt;em slot="role"&gt;Estudiante Avanzada&lt;/em&gt;
+  &lt;small slot="extra"&gt;TEC · 2025&lt;/small&gt;
+&lt;/user-card&gt;
+
+&lt;!-- CSS parts desde fuera del Shadow DOM --&gt;
+&lt;style&gt;
+  user-card::part(button) {
+    background: hotpink;
+  }
+  warning-badge::part(icon) {
+    font-size: 2rem;
+  }
+&lt;/style&gt;</code></pre>
+  </details>
+
+</body>
+</html>
